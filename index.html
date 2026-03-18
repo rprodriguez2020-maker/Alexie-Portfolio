@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alexie Andaya Magan | Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
@@ -12,7 +13,8 @@
             --sage-green: #71967d;
             --dusty-mint: #afcab8;
             --white: #ffffff;
-            --glass: rgba(255, 255, 255, 0.1);
+            /* Made the container a bit darker */
+            --glass: rgba(0, 0, 0, 0.25);
             --glass-border: rgba(255, 255, 255, 0.2);
             --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
@@ -28,18 +30,13 @@
             overflow-x: hidden;
         }
 
-        /* FILM GRAIN EFFECT */
         body::after {
             content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             opacity: 0.03; pointer-events: none; z-index: 9999;
             background-image: url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_grain.png');
         }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
 
         .topic-card {
             background: var(--glass);
@@ -48,13 +45,13 @@
             padding: 50px;
             border-radius: 20px;
             margin-bottom: 60px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
         }
 
         /* NAVIGATION */
         nav {
             position: fixed; width: 100%; top: 0; z-index: 1000;
-            background: rgba(4, 63, 52, 0.8); backdrop-filter: blur(10px);
+            background: rgba(4, 63, 52, 0.85); backdrop-filter: blur(10px);
             padding: 15px 0; border-bottom: 1px solid var(--glass-border);
         }
         nav .container { display: flex; justify-content: space-between; align-items: center; }
@@ -75,19 +72,17 @@
         .profile-frame {
             width: 300px; height: 400px; overflow: hidden;
             border-radius: 15px; border: 2px solid var(--glass-border);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
         }
-        .profile-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-        .profile-frame:hover .profile-img { transform: scale(1.05); }
+        .profile-img { width: 100%; height: 100%; object-fit: cover; }
 
         .btn {
             display: inline-block; padding: 12px 30px; background: var(--white);
             color: var(--deep-emerald); text-decoration: none; border-radius: 50px;
             font-weight: 600; font-size: 0.9rem; transition: var(--transition);
-            border: 1px solid var(--white); cursor: pointer; margin: 5px;
+            border: 1px solid var(--white); cursor: pointer;
         }
         .btn:hover { background: transparent; color: var(--white); transform: translateY(-3px); }
-        .btn-outline { background: transparent; color: var(--white); }
+        .btn-outline { background: transparent; color: var(--white); border: 1px solid var(--white); margin-left: 10px; }
 
         /* MODAL */
         .modal {
@@ -105,26 +100,44 @@
         }
         iframe { width: 100%; height: 100%; border: none; }
 
-        .social-links { display: flex; gap: 15px; margin-top: 20px; }
-        .social-links a { 
-            background: var(--glass); color: white; padding: 10px 20px; 
-            border-radius: 10px; text-decoration: none; border: 1px solid var(--glass-border);
+        /* SKILLS GRID */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .skill-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
             transition: var(--transition);
         }
-        .social-links a:hover { background: var(--dusty-mint); color: var(--deep-emerald); }
+        .skill-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+            border-color: var(--white);
+        }
+        .skill-item i { font-size: 3rem; color: var(--dusty-mint); margin-bottom: 15px; display: block; }
+        .skill-item span { font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; }
+
+        /* SOCIAL ICONS */
+        .social-links { display: flex; gap: 35px; justify-content: center; margin-top: 30px; }
+        .social-links a { font-size: 2.5rem; color: var(--white); transition: var(--transition); }
+        .social-links a:hover { color: var(--dusty-mint); transform: scale(1.2) translateY(-5px); }
 
         #backToTop {
             position: fixed; bottom: 30px; right: 30px; display: none;
             background: var(--white); color: var(--deep-emerald); border: none;
-            width: 45px; height: 45px; border-radius: 50%; cursor: pointer; z-index: 1001;
+            width: 45px; height: 45px; border-radius: 50%; cursor: pointer;
         }
 
         @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .topic-card { padding: 30px; }
             .profile-flex { flex-direction: column; text-align: center; }
-            .profile-frame { width: 100%; max-width: 300px; height: 350px; }
-            h2 { border-left: none; padding-left: 0; font-size: 2rem; }
+            .nav-links { display: none; }
+            .btn-outline { margin-left: 0; margin-top: 10px; }
         }
     </style>
 </head>
@@ -135,9 +148,8 @@
             <div class="logo">AM.</div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#about">Biography</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#credentials">Credentials</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#leadership">Leadership</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
@@ -146,7 +158,7 @@
     <div id="resumeModal" class="modal">
         <span class="close-modal">&times;</span>
         <div class="modal-content">
-            <iframe src="Alexie_Magan_Resume.pdf#toolbar=0" id="resumeFrame"></iframe>
+            <iframe src="Alexie_Magan_Resume.pdf#toolbar=0"></iframe>
         </div>
     </div>
 
@@ -155,22 +167,18 @@
             <div class="topic-card">
                 <div class="profile-flex">
                     <div class="profile-frame">
-                        <img src="1000004343_cleanup.png" alt="Alexie Andaya Magan" class="profile-img">
+                        <img src="1000004343_cleanup.png" alt="Alexie Magan" class="profile-img">
                     </div>
-
                     <div style="flex: 1; min-width: 300px;">
                         <h2 style="margin-bottom: 5px;">Alexie Andaya Magan</h2>
                         <p style="font-size: 0.85rem; color: var(--dusty-mint); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; font-weight: 600;">
-                            Technologist • Student Leader • Full-Stack Aspirant
+                            Student Leader • Tech Aspirant
                         </p>
-                        
-                        <p><strong>Alexie Andaya Magan</strong> (born March 10, 2006) is a Filipino student, aspiring technologist, and student leader. Currently pursuing a Bachelor of Science in Information Technology, Magan has dedicated her early academic career to the mastery of computer systems and the exploration of digital architecture.</p>
-                        
-                        <p style="margin-top: 15px;">A key member of the <b>FullStucks</b> collective, she is recognized for her "learning by doing" philosophy and her commitment to collaborative innovation. In addition to her technical pursuits, she serves as a leader in the <b>Junior Society of Overseas Worker and Family Associations (JSOWFA)</b>, balancing her academic rigor with community service.</p>
-                        
+                        <p>Alexie Andaya Magan (born March 10, 2006) is a Filipino student and dedicated student leader. Currently pursuing a Bachelor of Science in Information Technology, she is focused on mastering core technical foundations while developing intuitive digital solutions.</p>
+                        <p style="margin-top: 15px;">A member of the FullStucks collective, she values collaborative growth and hands-on learning. Beyond technology, her leadership role in the regional community reflects her commitment to service and social responsibility.</p>
                         <div style="margin-top: 25px;">
-                            <a href="#about" class="btn">Full Biography</a>
-                            <button id="viewBtn" class="btn btn-outline">View Resume</button>
+                            <button id="resumeBtn" class="btn">View Resume</button>
+                            <a href="#contact" class="btn btn-outline">Get In Touch</a>
                         </div>
                     </div>
                 </div>
@@ -178,59 +186,41 @@
         </div>
     </section>
 
-    <section id="about">
+    <section id="stack">
         <div class="container">
             <div class="topic-card">
-                <h2>Biography</h2>
-                <p>Magan’s academic journey is characterized by a drive to think logically and stay at the forefront of digital innovation. As a dedicated learner, she focuses on the internal mechanics of technology—finding fascination in how systems operate behind the scenes. Her philosophy is rooted in the belief that true growth comes from a balance of technical expertise and creative problem-solving.</p>
-
-                <h3>Interests & Philosophical Pursuits</h3>
-                <p>An avid reader of psychological thrillers, Magan’s work is often influenced by her curiosity regarding human behavior. She aims to eventually bridge the gap between technical rigor and human understanding by pursuing advanced studies in **Psychology** following the completion of her Information Technology degree.</p>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
-                    <div>
-                        <h3>Academic Vision</h3>
-                        <p><strong>Fundamental Mastery:</strong> Magan prioritizes a deep working knowledge of computer systems to navigate technical challenges with professional confidence.</p>
+                <h2>Technical Stack</h2>
+                <p>Building a robust foundation in modern development through the study of core languages and architectural logic.</p>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <i class="fab fa-html5"></i>
+                        <span>HTML5</span>
                     </div>
-                    <div>
-                        <h3>Future Endeavors</h3>
-                        <p>By 2026, her focus began to shift toward the intersection of technology and human behavior, aiming to create solutions that are as intuitive as they are powerful.</p>
+                    <div class="skill-item">
+                        <i class="fab fa-css3-alt"></i>
+                        <span>CSS3</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-java"></i>
+                        <span>JAVA</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-js"></i>
+                        <span>JAVASCRIPT</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="education">
+    <section id="leadership">
         <div class="container">
             <div class="topic-card">
-                <h2>Chronology of Education</h2>
-                <div style="border-left: 2px solid var(--glass-border); padding-left: 30px;">
-                    <div style="margin-bottom: 40px;">
-                        <h3>Tertiary Level</h3>
-                        <p><strong>Bachelor of Science in Information Technology</strong></p>
-                        <p>Current candidacy | Focusing on System Architecture and Web Standards.</p>
-                    </div>
-                    <div style="margin-bottom: 40px;">
-                        <h3>Secondary Level (SHS)</h3>
-                        <p><strong>Velman Institute of Technology, Inc.</strong></p>
-                        <p><span style="background: white; color: var(--deep-emerald); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold;">Salutatorian & With High Honor</span></p>
-                    </div>
-                    <div>
-                        <h3>Primary Level</h3>
-                        <p><strong>Tampog Elementary School</strong></p>
-                        <p><span style="background: white; color: var(--deep-emerald); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold;">Salutatorian & With High Honor</span></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="credentials">
-        <div class="container">
-            <div class="topic-card">
-                <h2>Credentials & Leadership</h2>
-                <p>Beyond her technical pursuits, she serves as the <strong>Vice President of the Junior Society of Overseas Worker and Family Associations (JSOWFA)</strong> under OWWA Region 3, where she advocates for social responsibility and leadership within the community.</p>
+                <h2>Leadership & Advocacy</h2>
+                <h3>Junior Society of Overseas Worker and Family Associations (JSOWFA)</h3>
+                <p style="color: var(--dusty-mint); font-weight: 600; margin-bottom: 15px;">Vice President | OWWA Region 3</p>
+                <p>As the Vice President of JSOWFA for Region 3, Alexie plays a pivotal role in bridging the gap between overseas workers' families and the support systems provided by the Overseas Workers Welfare Administration (OWWA). Her leadership focuses on empowering the youth within these families, fostering a sense of community, and ensuring that their voices are represented at a regional level.</p>
+                <p style="margin-top: 15px;">She actively coordinates programs designed to enhance social awareness and leadership among her peers, proving that digital expertise and social advocacy can work hand-in-hand to create a meaningful impact. Her work is a testament to her commitment to service, balancing her technical studies with the responsibility of regional student governance.</p>
             </div>
         </div>
     </section>
@@ -238,54 +228,40 @@
     <section id="contact">
         <div class="container">
             <div class="topic-card" style="text-align: center;">
-                <h2>Contact & Inquiries</h2>
-                <p style="margin-bottom: 30px;">For academic or professional collaboration, please reach out via the channels below.</p>
-                <a href="mailto:mslexiana@gmail.com" class="btn">Email Me</a>
-                <div class="social-links" style="justify-content: center; margin-top: 30px;">
-                    <a href="https://www.facebook.com/alexie.magan.568" target="_blank">Facebook</a>
-                    <a href="https://www.instagram.com/mslexiana" target="_blank">Instagram</a>
+                <h2>Connection Protocols</h2>
+                <p>Reach out for collaboration, community projects, or technical inquiries.</p>
+                <div class="social-links">
+                    <a href="mailto:mslexiana@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.facebook.com/alexie.magan.568" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/mslexiana" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
     </section>
 
-    <button id="backToTop" title="Go to top">↑</button>
+    <button id="backToTop">↑</button>
 
     <footer style="text-align: center; padding: 40px; font-size: 0.8rem; opacity: 0.6;">
-        &copy; 2026 Alexie Andaya Magan | All Rights Reserved
+        &copy; 2026 Alexie Andaya Magan | Student Leader • Tech Aspirant
     </footer>
 
     <script>
+        // Modal Logic
         const modal = document.getElementById("resumeModal");
-        const viewBtn = document.getElementById("viewBtn");
-        const closeBtn = document.querySelector(".close-modal");
+        const btn = document.getElementById("resumeBtn");
+        const span = document.getElementsByClassName("close-modal")[0];
 
-        viewBtn.onclick = () => {
-            modal.style.display = "block";
-            document.body.style.overflow = "hidden";
-        }
-        closeBtn.onclick = () => {
-            modal.style.display = "none";
-            document.body.style.overflow = "auto";
-        }
+        btn.onclick = () => modal.style.display = "block";
+        span.onclick = () => modal.style.display = "none";
         window.onclick = (event) => {
-            if (event.target == modal) {
-                modal.style.display = "none";
-                document.body.style.overflow = "auto";
-            }
+            if (event.target == modal) modal.style.display = "none";
         }
 
         const topBtn = document.getElementById("backToTop");
-        window.onscroll = function() {
-            if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
-                topBtn.style.display = "block";
-            } else {
-                topBtn.style.display = "none";
-            }
+        window.onscroll = () => {
+            topBtn.style.display = (window.scrollY > 500) ? "block" : "none";
         };
-        topBtn.onclick = function() {
-            window.scrollTo({top: 0, behavior: 'smooth'});
-        };
+        topBtn.onclick = () => window.scrollTo({top: 0, behavior: 'smooth'});
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
